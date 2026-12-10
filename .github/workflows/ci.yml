@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check & Unit tests
+        run: |
+          python -m py_compile backend/app/modern/routers.py backend/app/modern/crypto_gateway.py backend/app/modern/rate_limit.py
+          python -m unittest backend/tests/test_trc20_and_ratelimit.py -v
