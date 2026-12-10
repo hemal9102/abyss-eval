@@ -1,0 +1,21 @@
+[Unit]
+Description=ABYSS Telegram bot
+After=network.target abyss-api.service
+Wants=abyss-api.service
+
+[Service]
+Type=simple
+User=abyss
+Group=abyss
+WorkingDirectory=/opt/abyss
+EnvironmentFile=/opt/abyss/.env
+ExecStart=/usr/bin/node bot/telegram.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

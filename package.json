@@ -1,0 +1,40 @@
+{
+  "name": "abyss-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ABYSS — global dark AI subscription product: USD billing, crypto checkout, partner network, owner console.",
+  "scripts": {
+    "dev": "next dev frontend",
+    "build": "next build frontend",
+    "start": "next start frontend -p 3000",
+    "seed": "python backend/scripts/seed.py",
+    "typecheck": "tsc -p frontend --noEmit && tsc -p . --noEmit",
+    "test": "tsx --test tests/frontend/*.test.ts",
+    "bot": "node bot/telegram.mjs",
+    "finmodel": "node ops/finmodel.mjs",
+    "smoke": "python backend/scripts/smoke.py",
+    "backup": "python scripts/backup.py",
+    "notify": "python backend/scripts/notifications.py"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

@@ -1,0 +1,6 @@
+ABYSS project delivery
+Created: 2026-12-10_09-36
+Commit: $(git rev-parse --short HEAD 2>/dev/null || echo unknown)
+Includes: backend, frontend, shared, bot, deploy, docs, tests, ops, scripts, .env.example, TRON_WALLET.txt
+Excludes: node_modules, .next, .venv, .git, caches, backups, logs, .env, live.env, DB dump, public ZIP builds
+Secrets: все API-ключи и пароли вырезаны. Перед запуском: cp .env.example .env и заполнить значения.

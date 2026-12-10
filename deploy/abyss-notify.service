@@ -1,0 +1,10 @@
+[Unit]
+Description=ABYSS notification flush
+After=network.target postgresql.service
+
+[Service]
+Type=oneshot
+User=abyss
+WorkingDirectory=/opt/abyss
+EnvironmentFile=/opt/abyss/.env
+ExecStart=/opt/abyss/.venv/bin/python /opt/abyss/backend/scripts/notifications.py

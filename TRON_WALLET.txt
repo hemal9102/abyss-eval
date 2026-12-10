@@ -1,0 +1,7 @@
+ABYSS TRON wallet
+Address: <TRON_ADDRESS>
+Private key (hex): <TRON_PRIVATE_KEY_HEX>
+Network: TRC-20 USDT
+Generated: 2026-12-10
+
+Важно: приватный ключ не входит в поставку, вписать свой. На сервере он не нужен.

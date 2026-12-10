@@ -1,0 +1,21 @@
+[Unit]
+Description=ABYSS API (FastAPI)
+After=network.target
+
+[Service]
+User=abyss
+WorkingDirectory=/opt/abyss
+EnvironmentFile=/opt/abyss/.env
+Environment=PORT=8787
+Environment=HOST=127.0.0.1
+Environment=DATABASE_URL=postgresql://abyss:CHANGE@127.0.0.1:5432/abyss
+ExecStart=/opt/abyss/.venv/bin/python backend/run.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/abyss /opt/abyss/.venv /opt/abyss/data
+
+[Install]
+WantedBy=multi-user.target

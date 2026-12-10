@@ -1,0 +1,26 @@
+[Unit]
+Description=ABYSS Web (Next.js)
+After=network.target abyss-api.service
+Wants=abyss-api.service
+
+[Service]
+Type=simple
+User=abyss
+Group=abyss
+WorkingDirectory=/opt/abyss
+EnvironmentFile=/opt/abyss/.env
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start frontend -p 3000 -H 127.0.0.1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/abyss/frontend/.next
+
+[Install]
+WantedBy=multi-user.target

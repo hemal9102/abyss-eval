@@ -1,0 +1,12 @@
+abyss.example {
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:3000
+  header {
+    -Server
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  }
+  log {
+    output file /var/log/caddy/abyss.log
+    format json
+  }
+}
