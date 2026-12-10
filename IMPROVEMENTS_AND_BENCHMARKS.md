@@ -25,7 +25,12 @@
   - Zero-dependency stdlib implementation (`collections.deque` + `threading.Lock` + `time.monotonic`).
   - Pre-configured `auth_limiter` (10 req/min) and `chat_limiter` (30 req/min) returning `(allowed, retry_after_seconds)`.
 
-### C. Automated Unit Tests
+### C. Agent-Ready Discovery (RFC 9727 & `/llms.txt`)
+- **Routes**: `GET /.well-known/api-catalog` (`application/linkset+json`) and `GET /llms.txt` (`text/plain`) in `backend/app/modern/routers.py`
+- **How it works**:
+  - Exposes machine-readable API discovery (`service-desc` → `/openapi.json`, `service-doc` → `/llms.txt`) so autonomous AI agents can discover ABYSS's auth, streaming chat, and TRC-20 billing endpoints without scraping HTML.
+
+### D. Automated Unit Tests
 - **File**: `backend/tests/test_trc20_and_ratelimit.py`
 - Covers:
   - Sliding-window blocking and post-window recovery.
