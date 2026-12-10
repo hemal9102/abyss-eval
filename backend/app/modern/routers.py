@@ -673,6 +673,37 @@ def verify_trc20_invoice(invoice_id: str, body: dict = Body(default_factory=dict
     return {"ok": True, "txid": res["txid"], "amountUsdt": res["amountUsdt"]}
 
 
+@misc_router.get("/.well-known/api-catalog")
+def api_catalog():
+    return Response(
+        content=json.dumps({
+            "linkset": [
+                {
+                    "anchor": "/api",
+                    "service-desc": [{"href": "/openapi.json", "type": "application/openapi+json"}],
+                    "service-doc": [{"href": "/llms.txt", "type": "text/plain"}],
+                }
+            ]
+        }),
+        media_type="application/linkset+json",
+    )
+
+
+@misc_router.get("/llms.txt")
+def llms_txt():
+    body = (
+        "# ABYSS\n"
+        "> AI subscription product with streaming chat, USD credit billing, and crypto/Stripe checkout.\n\n"
+        "## Core Endpoints\n"
+        "- POST /api/auth/login: Authenticate session\n"
+        "- POST /api/chat: SSE streaming chat (ABYSS-1 Flash / Pro)\n"
+        "- POST /api/billing/checkout: Create USD / USDT TRC-20 / Stripe invoice\n"
+        "- POST /api/billing/invoices/{invoice_id}/verify-trc20: Verify USDT TRC-20 payment on-chain\n"
+        "- GET /.well-known/api-catalog: RFC 9727 API catalog\n"
+    )
+    return Response(content=body, media_type="text/plain; charset=utf-8")
+
+
 @misc_router.post("/api/webhooks/stripe")
 async def stripe_webhook(request: Request):
     raw = await request.body()
